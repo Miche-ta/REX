@@ -917,8 +917,8 @@ impl Track {
         let req = OpenReq { device_id: device_id.to_string(), sample_rate, channels, bits };
         let info = Self::request_open(c, req)?;
 
-        // direct to the device: ALSA hw:, WASAPI exclusive (any id but "default"), CoreAudio hog mode
-        let is_hw = ["hw:", "plughw:", "wasapi:", "coreaudio:"].iter().any(|p| device_id.starts_with(p));
+        // direct to the device: ALSA hw:, WASAPI exclusive (any id but "default")
+        let is_hw = ["hw:", "plughw:", "wasapi:"].iter().any(|p| device_id.starts_with(p));
         let bit_perfect = is_hw && info.hw_rate == sample_rate && info.lossless;
         let bp_lock = crate::settings::get().bit_perfect_lock;
         let signal_mode = if bit_perfect && bp_lock {

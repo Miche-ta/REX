@@ -2,7 +2,6 @@
 //!
 //! - Linux: `backend_alsa::AlsaBackend` (direct ALSA `hw:` / `plughw:` / `default` + PipeWire handoff)
 //! - Windows: `backend_wasapi::WasapiBackend` (WASAPI Exclusive Mode)
-//! - macOS: `backend_coreaudio::CoreAudioBackend` (CoreAudio HAL Hog/Exclusive Mode)
 
 use crate::audio_probe::AudioDevice;
 use crate::pcm_format::{can_reuse, OutFmt};
@@ -74,11 +73,7 @@ pub fn open_backend(req: &OpenReq) -> Result<Box<dyn AudioBackend>, ()> {
     {
         crate::backend_wasapi::WasapiBackend::open(req).map(|b| Box::new(b) as Box<dyn AudioBackend>)
     }
-    #[cfg(target_os = "macos")]
-    {
-        crate::backend_coreaudio::CoreAudioBackend::open(req).map(|b| Box::new(b) as Box<dyn AudioBackend>)
-    }
-    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     {
         let _ = req;
         Err(())
@@ -94,11 +89,7 @@ pub fn probe_device(device_id: &str) -> ProbeResult {
     {
         crate::backend_wasapi::probe_device(device_id)
     }
-    #[cfg(target_os = "macos")]
-    {
-        crate::backend_coreaudio::probe_device(device_id)
-    }
-    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     {
         let _ = device_id;
         ProbeResult::Missing
@@ -119,11 +110,7 @@ pub fn list_devices() -> Vec<AudioDevice> {
     {
         crate::backend_wasapi::list_devices()
     }
-    #[cfg(target_os = "macos")]
-    {
-        crate::backend_coreaudio::list_devices()
-    }
-    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     {
         Vec::new()
     }

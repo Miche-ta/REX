@@ -1,8 +1,6 @@
 mod audio_backend;
 mod audio_engine;
 mod audio_probe;
-#[cfg(target_os = "macos")]
-mod backend_coreaudio;
 #[cfg(target_os = "linux")]
 mod backend_alsa;
 #[cfg(target_os = "windows")]

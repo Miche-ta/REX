@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AudioDevice {
-    pub id: String,                  // e.g. "hw:2,0", "wasapi:...", "coreaudio:...", "default"
+    pub id: String,                  // e.g. "hw:2,0", "wasapi:...", "default"
     pub name: String,                // Friendly name or card name
     pub description: String,         // Backend description
     pub is_hardware: bool,           // true if direct hardware / exclusive mode (bit-perfect capable)

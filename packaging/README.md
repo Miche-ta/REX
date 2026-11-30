@@ -28,11 +28,3 @@ cd src-tauri
 cargo tauri build --bundles msi,nsis
 ```
 For a portable `.zip`, bundle `src-tauri/target/release/rex-music.exe` alongside `LICENSE` and `README.md`.
-
-## macOS
-Requires Xcode Command Line Tools and both Apple Silicon + Intel Rust targets (`aarch64-apple-darwin`, `x86_64-apple-darwin`):
-```sh
-cd src-tauri
-cargo tauri build --target universal-apple-darwin --bundles dmg
-```
-Set `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, and `APPLE_TEAM_ID` for Developer ID signing and notarization.

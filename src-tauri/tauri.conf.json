@@ -27,7 +27,7 @@
     "targets": "all",
     "category": "Music",
     "shortDescription": "Bit-perfect, gapless audiophile music player",
-    "longDescription": "rex-music is a bit-perfect, gapless desktop music player with direct hardware output (ALSA hw:, WASAPI Exclusive, CoreAudio Hog Mode), DSD/DoP, CUE sheets, and latency-compensated FFT/phase visualizers.",
+    "longDescription": "rex-music is a bit-perfect, gapless desktop music player with direct hardware output (ALSA hw:, WASAPI Exclusive), DSD/DoP, CUE sheets, and latency-compensated FFT/phase visualizers.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -64,9 +64,6 @@
       "nsis": {
         "installMode": "currentUser"
       }
-    },
-    "macOS": {
-      "minimumSystemVersion": "11.0"
     }
   }
 }

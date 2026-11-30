@@ -1,4 +1,4 @@
-//! Unified OS media controls (MPRIS on Linux, SMTC on Windows, NowPlaying on macOS).
+//! Unified OS media controls (MPRIS on Linux, SMTC on Windows).
 
 use tauri::AppHandle;
 
@@ -57,20 +57,6 @@ impl MediaController for WindowsSmtc {
     }
 }
 
-#[cfg(target_os = "macos")]
-struct MacNowPlaying;
-
-#[cfg(target_os = "macos")]
-impl MediaController for MacNowPlaying {
-    fn start(&self, app: AppHandle) {
-        let _ = app;
-    }
-
-    fn update(&self, meta: &MediaMetadata<'_>) {
-        let _ = meta;
-    }
-}
-
 fn controller() -> &'static dyn MediaController {
     #[cfg(target_os = "linux")]
     {
@@ -82,12 +68,7 @@ fn controller() -> &'static dyn MediaController {
         static CTRL: WindowsSmtc = WindowsSmtc;
         &CTRL
     }
-    #[cfg(target_os = "macos")]
-    {
-        static CTRL: MacNowPlaying = MacNowPlaying;
-        &CTRL
-    }
-    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     {
         struct Noop;
         impl MediaController for Noop {

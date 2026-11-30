@@ -1,8 +1,7 @@
 //! Cross-platform standard directories for config, cache, data (playlists), and music.
 //!
 //! Uses the `dirs` crate so Linux follows XDG Base Directory (`~/.config`, `~/.cache`,
-//! `~/.local/share`), Windows uses `%APPDATA%` / `%LOCALAPPDATA%` / `%USERPROFILE%\Music`,
-//! and macOS uses `~/Library/Application Support`, `~/Library/Caches`, and `~/Music`.
+//! `~/.local/share`), Windows uses `%APPDATA%` / `%LOCALAPPDATA%` / `%USERPROFILE%\Music`.
 
 use std::path::PathBuf;
 
